@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Velora
+Description=Velora 0.1.0 Boot Splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/velora
+ScriptFile=/usr/share/plymouth/themes/velora/velora.script

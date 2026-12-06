@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Velora OS Project"
+            }
+        ],
+        "Category": "Global Themes",
+        "Description": "Velora Light — macOS-inspired Plasma 6 desktop with traffic-light controls, top bar, and floating dock",
+        "Id": "org.velora.light",
+        "License": "GPL-3.0-or-later",
+        "Name": "Velora Light",
+        "Version": "0.1.0",
+        "Website": "https://veloraos.local"
+    },
+    "X-KPackage-Dependencies": []
+}

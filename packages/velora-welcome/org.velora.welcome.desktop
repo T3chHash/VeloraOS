@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Velora Welcome
+Name[fa]=خوش‌آمدگویی ولورا
+Comment=Configure appearance, language, motion, and system essentials
+Exec=velora-welcome
+Icon=velora-logo
+Categories=System;Settings;
+Terminal=false
+StartupNotify=true

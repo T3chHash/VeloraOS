@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <rect id="hint-stretch-borders" x="0" y="0" width="1" height="1" fill="none"/>
+  <g id="decoration-center">
+    <rect x="20" y="40" width="40" height="40" fill="#1B1E27"/>
+  </g>
+  <g id="decoration-topleft">
+    <path d="M20 40 L20 20 L12 20 Q0 20 0 32 L0 40 Z" fill="#1B1E27"/>
+    <path d="M0.5 40 L0.5 32 Q0.5 20.5 12 20.5 L20 20.5" fill="none" stroke="#2E3444" stroke-width="1"/>
+  </g>
+  <g id="decoration-top">
+    <rect x="20" y="20" width="40" height="20" fill="#1B1E27"/>
+    <rect x="20" y="20" width="40" height="1" fill="#2E3444"/>
+  </g>
+  <g id="decoration-topright">
+    <path d="M60 40 L60 20 L68 20 Q80 20 80 32 L80 40 Z" fill="#1B1E27"/>
+    <path d="M60 20.5 L68 20.5 Q79.5 20.5 79.5 32 L79.5 40" fill="none" stroke="#2E3444" stroke-width="1"/>
+  </g>
+  <g id="decoration-left">
+    <rect x="0" y="40" width="20" height="40" fill="#1B1E27"/>
+    <rect x="0" y="40" width="1" height="40" fill="#2E3444"/>
+  </g>
+  <g id="decoration-right">
+    <rect x="60" y="40" width="20" height="40" fill="#1B1E27"/>
+    <rect x="79" y="40" width="1" height="40" fill="#2E3444"/>
+  </g>
+  <g id="decoration-bottomleft">
+    <rect x="0" y="80" width="20" height="20" fill="#1B1E27"/>
+    <path d="M0.5 80 L0.5 99.5 L20 99.5" fill="none" stroke="#2E3444" stroke-width="1"/>
+  </g>
+  <g id="decoration-bottom">
+    <rect x="20" y="80" width="40" height="20" fill="#1B1E27"/>
+    <rect x="20" y="99" width="40" height="1" fill="#2E3444"/>
+  </g>
+  <g id="decoration-bottomright">
+    <rect x="60" y="80" width="20" height="20" fill="#1B1E27"/>
+    <path d="M60 99.5 L79.5 99.5 L79.5 80" fill="none" stroke="#2E3444" stroke-width="1"/>
+  </g>
+
+  <g id="decoration-inactive-center">
+    <rect x="100" y="40" width="40" height="40" fill="#151821"/>
+  </g>
+  <g id="decoration-inactive-topleft">
+    <path d="M100 40 L100 20 L92 20 Q80 20 80 32 L80 40 Z" fill="#151821"/>
+    <path d="M80.5 40 L80.5 32 Q80.5 20.5 92 20.5 L100 20.5" fill="none" stroke="#2E3444" stroke-width="1"/>
+  </g>
+  <g id="decoration-inactive-top">
+    <rect x="100" y="20" width="40" height="20" fill="#151821"/>
+    <rect x="100" y="20" width="40" height="1" fill="#2E3444"/>
+  </g>
+  <g id="decoration-inactive-topright">
+    <path d="M140 40 L140 20 L148 20 Q160 20 160 32 L160 40 Z" fill="#151821"/>
+    <path d="M140 20.5 L148 20.5 Q159.5 20.5 159.5 32 L159.5 40" fill="none" stroke="#2E3444" stroke-width="1"/>
+  </g>
+  <g id="decoration-inactive-left">
+    <rect x="80" y="40" width="20" height="40" fill="#151821"/>
+    <rect x="80" y="40" width="1" height="40" fill="#2E3444"/>
+  </g>
+  <g id="decoration-inactive-right">
+    <rect x="140" y="40" width="20" height="40" fill="#151821"/>
+    <rect x="159" y="40" width="1" height="40" fill="#2E3444"/>
+  </g>
+  <g id="decoration-inactive-bottomleft">
+    <rect x="80" y="80" width="20" height="20" fill="#151821"/>
+    <path d="M80.5 80 L80.5 99.5 L100 99.5" fill="none" stroke="#2E3444" stroke-width="1"/>
+  </g>
+  <g id="decoration-inactive-bottom">
+    <rect x="100" y="80" width="40" height="20" fill="#151821"/>
+    <rect x="100" y="99" width="40" height="1" fill="#2E3444"/>
+  </g>
+  <g id="decoration-inactive-bottomright">
+    <rect x="140" y="80" width="20" height="20" fill="#151821"/>
+    <path d="M140 99.5 L159.5 99.5 L159.5 80" fill="none" stroke="#2E3444" stroke-width="1"/>
+  </g>
+</svg>

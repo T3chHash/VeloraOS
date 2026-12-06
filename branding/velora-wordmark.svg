@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
+  <defs>
+    <linearGradient id="veloraMark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2F6FED"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="24" width="112" height="112" rx="28" fill="url(#veloraMark)"/>
+  <path d="M46 53 L76 112 L106 53 L91 53 L76 85 L61 53 Z" fill="#FFFFFF"/>
+  <circle cx="76" cy="48" r="5" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="156" y="102" font-family="Inter, Noto Sans, sans-serif" font-size="68" font-weight="600" letter-spacing="-1.5" fill="#16181D">Velora</text>
+</svg>

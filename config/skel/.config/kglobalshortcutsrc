@@ -1,0 +1,12 @@
+[krunner][Global Shortcuts]
+Run Command=Alt+Space\tAlt+F2,Alt+Space\tAlt+F2,Run Command
+
+[kwin][Global Shortcuts]
+Overview=Meta+W,Meta+W,Toggle Overview
+Window Fullscreen=Meta+Ctrl+F,none,Make Window Fullscreen
+Window Close=Alt+F4,Alt+F4,Close Window
+Window Minimize=Meta+PgDown,Meta+PgDown,Minimize Window
+Window Maximize=Meta+PgUp,Meta+PgUp,Maximize Window
+
+[ksmserver][Global Shortcuts]
+Lock Session=Meta+L\tScreensaver,Meta+L\tScreensaver,Lock Session

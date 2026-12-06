@@ -1,0 +1,17 @@
+[General]
+ColorScheme=VeloraLight
+Name=Velora Light
+font=Inter,10.5,-1,5,400,0,0,0,0,0,Regular
+fixed=JetBrains Mono,10,-1,5,400,0,0,0,0,0,Regular
+menuFont=Inter,10,-1,5,400,0,0,0,0,0,Regular
+smallestReadableFont=Inter,8.5,-1,5,400,0,0,0,0,0,Regular
+toolBarFont=Inter,9.5,-1,5,400,0,0,0,0,0,Regular
+
+[Icons]
+Theme=breeze
+
+[KDE]
+AnimationDurationFactor=1
+LookAndFeelPackage=org.velora.light
+SingleClick=false
+widgetStyle=Breeze

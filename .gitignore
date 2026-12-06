@@ -1,0 +1,42 @@
+# Build, cache, and runtime directories
+cache/
+build/
+wsl/
+vm/
+tools/
+logs/
+
+# Large ISO and VM disk images
+dist/*.iso
+*.vhdx
+*.qcow2
+*.img
+*.vmdk
+*.vdi
+*.ova
+
+# Raw QEMU screenshot dumps (keep PNGs)
+dist/screenshots/*.ppm
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+*.pfx

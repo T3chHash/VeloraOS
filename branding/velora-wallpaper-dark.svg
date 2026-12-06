@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
+  <defs>
+    <linearGradient id="skyDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0E17"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="dOrb1" cx="26%" cy="30%" r="44%">
+      <stop offset="0%" stop-color="#2F6FED" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#2F6FED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dOrb2" cx="78%" cy="72%" r="46%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dWave1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="dWave2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#skyDark)"/>
+  <rect width="3840" height="2160" fill="url(#dOrb1)"/>
+  <rect width="3840" height="2160" fill="url(#dOrb2)"/>
+  <path d="M0 1400 C 880 1100, 1800 1660, 2740 1300 C 3240 1110, 3580 1190, 3840 1330 L 3840 2160 L 0 2160 Z" fill="url(#dWave1)"/>
+  <path d="M0 1630 C 960 1430, 1940 1850, 2960 1510 C 3380 1370, 3640 1470, 3840 1570 L 3840 2160 L 0 2160 Z" fill="url(#dWave2)"/>
+</svg>

@@ -1,0 +1,47 @@
+#!/bin/bash
+set -euo pipefail
+
+MODE="${1:-}"
+if [[ "$MODE" != "light" && "$MODE" != "dark" ]]; then
+  echo "Usage: velora-theme-switch <light|dark>" >&2
+  exit 1
+fi
+
+if [[ "$MODE" == "light" ]]; then
+  LAF="org.velora.light"
+  AURORAE="__aurorae__svg__Velora-Light"
+  GTK_DARK="0"
+  GTK_THEME="Breeze"
+else
+  LAF="org.velora.dark"
+  AURORAE="__aurorae__svg__Velora-Dark"
+  GTK_DARK="1"
+  GTK_THEME="Breeze-Dark"
+fi
+
+if command -v plasma-apply-lookandfeel >/dev/null 2>&1; then
+  plasma-apply-lookandfeel -a "$LAF" || true
+fi
+
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library "org.kde.kwin.aurorae"
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "$AURORAE"
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft "XIA"
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight ""
+fi
+
+mkdir -p "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"
+for ver in gtk-3.0 gtk-4.0; do
+  cat > "$HOME/.config/$ver/settings.ini" <<EOF
+[Settings]
+gtk-application-prefer-dark-theme=$GTK_DARK
+gtk-decoration-layout=close,minimize,maximize:menu
+gtk-font-name=Inter 10.5
+gtk-icon-theme-name=breeze$([[ "$MODE" == "dark" ]] && echo "-dark" || true)
+gtk-theme-name=$GTK_THEME
+EOF
+done
+
+if command -v qdbus6 >/dev/null 2>&1; then
+  qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+fi

@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Velora OS Project"
+            }
+        ],
+        "Description": "Velora 0.1.0 Desktop Splash",
+        "Id": "org.velora.splash",
+        "License": "GPL-3.0-or-later",
+        "Name": "Velora Splash",
+        "Version": "0.1.0"
+    }
+}
