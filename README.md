@@ -1,5 +1,9 @@
 # VeloraOS
 
+<p align="center">
+  <img src="branding/velora-wordmark.svg" alt="VeloraOS" width="320" />
+</p>
+
 A modern Ubuntu-based Linux distribution with a macOS-inspired desktop experience.
 
 VeloraOS (currently at version `0.1.0`) is built on **Ubuntu 26.04.1 LTS** (*Resolute Raccoon*, `amd64`) featuring **KDE Plasma 6.6**, **KWin Wayland**, macOS-inspired traffic-light window controls, a slim top menu bar, a centered floating dock, and full English/Persian support.
@@ -82,7 +86,26 @@ Based on the verified build and QEMU UEFI test environment:
 
 ## Screenshots
 
-Captured UEFI boot and live desktop screenshots are available in [`dist/screenshots/`](dist/screenshots/).
+Captured UEFI boot and live/installed desktop screenshots are available in [`dist/screenshots/`](dist/screenshots/):
+
+| Live Desktop (Light) | Dark Mode & System Settings |
+|---|---|
+| ![VeloraOS Light Desktop](dist/screenshots/14-plasma-full.png) | ![VeloraOS Dark Mode](dist/screenshots/19-dark-applied.png) |
+
+| Installed SDDM Login | Installed Desktop |
+|---|---|
+| ![VeloraOS SDDM](dist/screenshots/42b-sddm.png) | ![VeloraOS Installed](dist/screenshots/45-installed-plasma-full.png) |
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Build Guide](docs/BUILD_GUIDE.md)
+- [Testing Guide](docs/TESTING.md) & [Test Report](docs/test-report.md)
+- [Hardware Compatibility](docs/HARDWARE_COMPATIBILITY.md)
+- [Known Limitations](docs/known-limitations.md)
+- [Release Process](docs/RELEASE_PROCESS.md)
+- [Project Audit](docs/PROJECT_AUDIT.md)
+- [Third-Party Notices](THIRD_PARTY_NOTICES.md)
 
 ---
 

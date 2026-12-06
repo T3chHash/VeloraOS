@@ -1,0 +1,53 @@
+name: VeloraOS CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python syntax
+        run: |
+          python -m py_compile packages/velora-welcome/velora-welcome.py
+          python -m py_compile scripts/generate_aurorae.py
+          python -m py_compile scripts/qmp-helper.py
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate shell scripts
+        run: |
+          bash -n scripts/build-iso.sh
+          bash -n scripts/install-themes.sh
+
+      - name: Validate theme JSON metadata
+        run: |
+          python -c "
+          import glob, json
+          files = glob.glob('themes/**/*.json', recursive=True)
+          assert files, 'No JSON files found'
+          for f in files:
+              with open(f, encoding='utf-8') as fh:
+                  json.load(fh)
+              print(f'OK: {f}')
+          "
+
+      - name: Repository hygiene check
+        run: |
+          if git ls-files | grep -E '\.(iso|qcow2|vhdx|img|vmdk|ppm)$|__pycache__/'; then
+            echo "Forbidden large/temporary artifact tracked in Git!"
+            exit 1
+          fi
+          echo "Repository hygiene OK"
