@@ -1,138 +1,166 @@
-# VeloraOS
+<div align="center">
 
-<p align="center">
-  <img src="branding/velora-wordmark.svg" alt="VeloraOS" width="320" />
-</p>
+<img src="branding/velora-logo.svg" alt="Velora Logo" width="110" />
 
-A modern Ubuntu-based Linux distribution with a macOS-inspired desktop experience.
+# Velora OS
 
-VeloraOS (currently at version `0.1.0`) is built on **Ubuntu 26.04.1 LTS** (*Resolute Raccoon*, `amd64`) featuring **KDE Plasma 6.6**, **KWin Wayland**, macOS-inspired traffic-light window controls, a slim top menu bar, a centered floating dock, and full English/Persian support.
+**A calm, macOS-inspired Ubuntu 26.04.1 LTS desktop powered by KDE Plasma 6.6 on Wayland.**
 
----
+[![Release](https://img.shields.io/badge/Release-0.1.0-2F6FED?style=for-the-badge)](docs/release-notes.md)
+[![Base](https://img.shields.io/badge/Ubuntu-26.04.1%20LTS-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](docs/base-selection.md)
+[![Desktop](https://img.shields.io/badge/KDE%20Plasma-6.6%20Wayland-1D99F3?style=for-the-badge&logo=kde&logoColor=white)](docs/design-system.md)
+[![Architecture](https://img.shields.io/badge/Arch-amd64%20%2F%20x86__64-16181D?style=for-the-badge)](#)
+[![Languages](https://img.shields.io/badge/Languages-English%20%7C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-28C840?style=for-the-badge)](#english--persian-support)
 
-## Project Vision & Goals
+[Features](#-key-features) • [Screenshots](#-screenshots) • [Shortcuts](#-keyboard-shortcuts) • [Build from Source](#-build-from-source) • [USB & Dual-Boot](#-usb-flash--dual-boot) • [Docs](#-documentation)
 
-- **Familiar, Refined Desktop Experience**: Deliver a cohesive macOS-inspired layout on top of KDE Plasma 6.6 and KWin Wayland without sacrificing Linux flexibility.
-- **Bilingual First-Class Support**: Provide seamless English and Persian (Farsi) typography, keyboard layouts, and system defaults out of the box.
-- **Reproducible ISO Builds**: Maintain a clean, scriptable build pipeline using WSL2 (`ext4`) on Windows hosts and QEMU/OVMF for automated UEFI verification.
-
----
-
-## Features & Capabilities
-
-- **Desktop Environment**: KDE Plasma 6.6 on KWin Wayland.
-- **Window Decorations**: Custom Aurorae traffic-light window decorations (`Velora-Light` and `Velora-Dark`).
-- **Theming & Branding**: Original Velora SVG logo, wordmark, light/dark wallpapers, KSplash, and Plymouth boot splash.
-- **Native Welcome & Theme Switcher**: PyQt6-based `velora-welcome` onboarding application and `velora-theme-switch` utility (`packages/velora-welcome/`).
-- **Preconfigured Defaults**: Curated `/etc/skel` desktop, GTK 3/4, shortcut, Fontconfig (`65-velora-fonts.conf`), and SDDM (`velora.conf`) configurations.
+</div>
 
 ---
 
-## Repository Structure
+## ✨ Overview
+
+**Velora 0.1.0** is a real, bootable, and installable Linux desktop distribution built on **Kubuntu 26.04.1 LTS (*Resolute Raccoon*)** with **Linux 7.0**, **KDE Plasma 6.6**, **Qt 6.10.2**, and **KWin Wayland**. It preserves full Ubuntu compatibility (APT, `.deb` packages, Calamares installer, KDE System Settings, and hardware/NVIDIA driver paths) while delivering a cohesive, macOS-inspired spatial interface.
+
+---
+
+## 🎯 Key Features
+
+| Component | Implementation |
+| :--- | :--- |
+| **Traffic-Light Window Controls** | Custom Aurorae themes (`Velora-Light` & `Velora-Dark`) with top-left **Red** (Close), **Yellow** (Minimize), and **Green** (Maximize/Restore) buttons, hover glyphs, and muted inactive states. |
+| **Slim Top Bar** | Velora launcher, native **Global Application Menu** (for supported Qt/GTK apps), centered clock/calendar, system tray (Network, Bluetooth, Audio, Brightness, Night Color, Notifications, `EN`/`FA` layout), and Lock/Power controls. |
+| **Floating Bottom Dock** | Centered, rounded Plasma 6 floating dock (`dodgewindows` intelligent auto-hide) with pinned apps, launcher, grouped windows, and Trash. |
+| **Unified Design System** | Coordinated `VeloraLight` and `VeloraDark` color schemes, 12px window radii, `Inter` + `Vazirmatn` + `JetBrains Mono` typography, and `velora-theme-switch` CLI helper. |
+| **Velora Welcome App** | Native PyQt6 onboarding app (`velora-welcome`) with instant **English / فارسی (RTL)** switching, Light/Dark mode, Standard / Reduced Motion / Lightweight presets, updates, drivers, and shortcuts. |
+| **Full System Settings** | Complete native KDE System Settings modules backed by real Ubuntu/Plasma services — no static mocks. |
+
+---
+
+## 📸 Screenshots
+
+> Captured directly from the running UEFI QEMU virtual machine (`dist/screenshots/`).
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="dist/screenshots/16-konsole.png" alt="Velora Light Desktop" /><br />
+      <sub><b>Velora Light Desktop</b> — Top bar, traffic-light controls, dock &amp; Welcome app</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="dist/screenshots/19-dark-applied.png" alt="Velora Dark & Global Menu" /><br />
+      <sub><b>Velora Dark + Global Menu</b> — Konsole menu bar integrated into the top panel</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="dist/screenshots/20b-systemsettings.png" alt="System Settings" /><br />
+      <sub><b>System Settings</b> — Native Plasma 6.6 modules with Velora Dark decorations</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="dist/screenshots/40-installed-sddm.png" alt="Velora Plymouth Boot Splash" /><br />
+      <sub><b>Boot Splash</b> — Custom Velora Plymouth theme on installed UEFI boot</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="dist/screenshots/39-calamares-finish.png" alt="Calamares Installer" /><br />
+      <sub><b>Calamares Installer</b> — Completed installation onto virtual disk</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="dist/screenshots/44-installed-desktop.png" alt="Installed User Session" /><br />
+      <sub><b>Installed User Session</b> — New user inherits Velora defaults automatically</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Alt + Space` | Open **KRunner** quick search |
+| `Alt + Shift` | Switch **English (`us`) / Persian (`ir`)** keyboard layout |
+| `Meta + W` | Toggle **Workspace Overview** |
+| `Meta + Ctrl + F` | Toggle **Window Full Screen** (separate from Green maximize) |
+| `Meta + L` | **Lock Screen** |
+
+---
+
+## 🌐 English & Persian Support
+
+- Preconfigured **English (`us`)** and **Persian (`ir`)** keyboard layouts (`Alt+Shift` toggle) with panel indicator.
+- Fontconfig fallback chain pairing **Inter** (Latin), **Vazirmatn** (Persian/Arabic shaping), and **JetBrains Mono** (monospace).
+- Native **RTL layout switching** inside `velora-welcome` and Qt/KDE applications.
+
+---
+
+## 🗂️ Repository Structure
 
 ```text
 veloraos/
-├── branding/               # Velora SVG logo, wordmark, wallpapers, and Plymouth boot splash
-├── config/                 # /etc/skel desktop/GTK/shortcut defaults and system /etc configs
-├── dist/                   # Release artifacts (SHA256SUMS, manifests, screenshots; ISOs excluded)
-├── docs/                   # Design system, base selection, test report, and release notes
-├── packages/
-│   └── velora-welcome/     # Native PyQt6 Welcome app and theme switcher
-├── scripts/                # Host inspection, theme installation, WSL2 ISO builder, QEMU runner
-└── themes/                 # Aurorae decorations, color schemes, Plasma Look-and-Feel, KSplash
+├── branding/                  # Velora SVG logo, wordmark, light/dark wallpapers, Plymouth splash
+├── themes/
+│   ├── aurorae/               # Velora-Light & Velora-Dark traffic-light window decorations
+│   ├── color-schemes/         # VeloraLight.colors & VeloraDark.colors
+│   ├── ksplash/               # org.velora.splash desktop splash
+│   └── look-and-feel/         # org.velora.light & org.velora.dark Plasma 6 global themes + layouts
+├── config/
+│   ├── skel/.config/          # Default user configs (/etc/skel) for Plasma, KWin, GTK 3/4, shortcuts
+│   └── system/etc/            # System Fontconfig & SDDM configuration
+├── packages/velora-welcome/   # Native PyQt6 Welcome app & velora-theme-switch CLI
+├── scripts/                   # Host inspection, theme install, WSL2 ISO builder, QEMU test & cleanup
+├── docs/                      # Design system, base selection, test report, release notes, limitations
+└── dist/                      # Release ISO, SHA256SUMS, package manifest & VM screenshots
 ```
 
 ---
 
-## System Requirements
+## 🛠️ Build from Source
 
-Based on the verified build and QEMU UEFI test environment:
+Builds run cleanly on a Windows host using **WSL2 (`Ubuntu 26.04.1`)** on an `ext4` filesystem so Linux permissions, symlinks, and chroot operations behave accurately.
 
-- **Architecture**: `amd64` (x86_64)
-- **Firmware**: UEFI (tested with OVMF)
-- **ISO Size**: ~4.76 GB (`velora-0.1.0-amd64.iso`)
-
----
-
-## Installation Instructions
-
-1. Obtain the `velora-0.1.0-amd64.iso` image (see [Release & ISO Hosting](#release--iso-hosting)).
-2. Verify the checksum against `dist/SHA256SUMS`.
-3. Flash the ISO to a USB drive or mount it in a UEFI-enabled virtual machine (e.g., QEMU with OVMF).
-4. Boot into the live session and follow the system installer.
-
----
-
-## Build Instructions (Windows Host + WSL2)
-
-1. **Inspect the host environment**:
+1. **Inspect host environment:**
    ```powershell
    .\scripts\inspect-env.ps1
    ```
-2. **Build the bootable ISO** (runs inside `velora-builder` WSL2 on `ext4`):
+2. **Build the bootable ISO** (verifies base Kubuntu 26.04.1 ISO checksum, customizes rootfs in chroot, repacks SquashFS with `zstd`, and builds hybrid UEFI/BIOS ISO):
    ```powershell
    .\scripts\build-iso.ps1
    ```
-3. **Boot the live ISO in QEMU (UEFI)**:
+3. **Test in a disposable QEMU UEFI VM:**
    ```powershell
+   # Boot live session
    .\scripts\vm-test.ps1 -Mode live -Boot uefi -FreshDisk
-   ```
-4. **Boot the installed virtual disk after installation**:
-   ```powershell
+
+   # Boot installed virtual disk (without ISO)
    .\scripts\vm-test.ps1 -Mode installed -Boot uefi
    ```
+4. **Clean temporary build/VM artifacts:**
+   ```powershell
+   .\scripts\cleanup.ps1
+   ```
 
 ---
 
-## Screenshots
+## 💾 USB Flash & Dual-Boot
 
-Captured UEFI boot and live/installed desktop screenshots are available in [`dist/screenshots/`](dist/screenshots/):
+- **Artifact:** `dist/velora-0.1.0-amd64.iso` (`5,106,702,336` bytes)
+- **SHA256:** `b98e02fc9e60479f8846b066d4474538527c65de2e91c0b49de4f3454b473f75`
 
-| Live Desktop (Light) | Dark Mode & System Settings |
-|---|---|
-| ![VeloraOS Light Desktop](dist/screenshots/14-plasma-full.png) | ![VeloraOS Dark Mode](dist/screenshots/19-dark-applied.png) |
-
-| Installed SDDM Login | Installed Desktop |
-|---|---|
-| ![VeloraOS SDDM](dist/screenshots/42b-sddm.png) | ![VeloraOS Installed](dist/screenshots/45-installed-plasma-full.png) |
-
-## Documentation
-
-- [Architecture](docs/ARCHITECTURE.md)
-- [Build Guide](docs/BUILD_GUIDE.md)
-- [Testing Guide](docs/TESTING.md) & [Test Report](docs/test-report.md)
-- [Hardware Compatibility](docs/HARDWARE_COMPATIBILITY.md)
-- [Known Limitations](docs/known-limitations.md)
-- [Release Process](docs/RELEASE_PROCESS.md)
-- [Project Audit](docs/PROJECT_AUDIT.md)
-- [Third-Party Notices](THIRD_PARTY_NOTICES.md)
+1. Flash `velora-0.1.0-amd64.iso` to a USB drive using **Rufus** in **DD Image mode** (`Write in DD Image mode`).
+2. Temporarily disable **Secure Boot** in BIOS if booting custom unsigned media.
+3. Boot the USB via your motherboard Boot Menu (`F8` / `F12` / `Del`). *(On NVIDIA RTX GPUs, if the live session blanks, press `e` in GRUB and append `nomodeset` after `quiet splash`.)*
+4. In the installer's **Partitions** step, choose **Install alongside** to preserve Windows and enable the GRUB dual-boot menu on startup.
 
 ---
 
-## Release & ISO Hosting
+## 📚 Documentation
 
-The `velora-0.1.0-amd64.iso` image (~4.76 GB) exceeds GitHub's 2 GB per-file limit for GitHub Releases and is excluded from this Git repository. Alternative hosting options (such as a dedicated object storage bucket, SourceForge, or torrent/mirror) should be used for distributing the ISO binary, while checksums (`dist/SHA256SUMS`) and manifests (`dist/package-manifest.txt`) remain tracked here.
-
----
-
-## Roadmap
-
-See [ROADMAP.md](ROADMAP.md) for planned milestones and upcoming work.
-
----
-
-## Contributing
-
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting pull requests or opening issues.
-
----
-
-## Security
-
-To report a security vulnerability, please review [SECURITY.md](SECURITY.md).
-
----
-
-## License
-
-No license file has been added yet. All rights are reserved by the repository owner until an explicit open-source license is selected and committed.
+- [Design System](docs/design-system.md) — Color tokens, typography, spacing, radii, and motion presets
+- [Base Selection](docs/base-selection.md) — Verified upstream Ubuntu/Kubuntu 26.04.1 LTS sources and checksums
+- [Hardware & Titlebars](docs/hardware-and-titlebars.md) — GTK/CSD behavior and Intel + NVIDIA hybrid GPU notes
+- [Release Notes](docs/release-notes.md) — Velora 0.1.0 highlights
+- [Test Report](docs/test-report.md) — Live and installed QEMU UEFI verification results
+- [Known Limitations](docs/known-limitations.md) — Current scope and hardware testing notes
